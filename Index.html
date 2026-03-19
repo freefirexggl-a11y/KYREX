@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KYREX AI Ultra Chatbot</title>
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(-45deg,#020617,#0f172a,#020617,#0f172a);
+  background-size:400% 400%;
+  animation:bg 15s ease infinite;
+  color:white;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero{padding:50px;text-align:center;}
+.hero h1{color:#38bdf8;}
+.chatbox{
+  position:fixed;bottom:15px;right:15px;width:300px;background:#1e293b;border-radius:12px;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);z-index:1000;padding:10px;
+}
+#messages{height:200px;overflow-y:auto;padding:5px;}
+#input{width:70%;padding:8px;border-radius:5px;border:none;margin:2px;}
+#send{width:27%;padding:8px;border:none;border-radius:5px;background:#38bdf8;color:white;cursor:pointer;}
+#send:hover{background:#0ea5e9;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>KYREX AI Ultra Chatbot 🤖</h1>
+  <p>Type something and see dynamic responses!</p>
+</div>
+
+<div class="chatbox">
+  <div id="messages"></div>
+  <input id="input" placeholder="Ask something">
+  <button id="send">Send</button>
+</div>
+
+<script>
+const input=document.getElementById("input");
+const messages=document.getElementById("messages");
+
+// Keyword-based replies with multiple options
+const replies={
+  hi:["Hello 👋! Welcome to KYREX AI!","Hey there! How can I help you today?","Hi! Ready to automate your business 🚀"],
+  price:["Our plans start from ₹999 💰","Pro plan is ₹2999 ⭐","Premium plan ₹5999 🚀"],
+  help:["We build AI chatbots, lead systems, automation & analytics 💼","Ask me about our services, I can explain!","Need guidance? I'm here to help 😉"],
+  service:["We offer Chatbots, Lead Generation, Social Media Automation and Analytics ⚡","Our services include automation, analytics & AI systems 🤖"]
+};
+
+// Default replies if no keyword matches
+const defaultReplies=[
+  "We automate businesses 🚀","Can you explain more? 🤔","Interesting! Tell me more...","Let's take your business to next level! 💼"
+];
+
+// Function to get random reply from array
+function getRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+function chat(){
+  let text=input.value.trim().toLowerCase();
+  if(text==="") return;
+  messages.innerHTML+= `<p><b>You:</b> ${input.value}</p>`;
+  
+  let replyArr=null;
+  if(text.includes("hi")||text.includes("hello")) replyArr=replies.hi;
+  else if(text.includes("price")||text.includes("plans")) replyArr=replies.price;
+  else if(text.includes("help")||text.includes("support")) replyArr=replies.help;
+  else if(text.includes("service")||text.includes("services")) replyArr=replies.service;
+  
+  // Choose reply
+  let reply = replyArr ? getRandom(replyArr) : getRandom(defaultReplies);
+
+  // Typing effect delay
+  setTimeout(()=>{
+    messages.innerHTML+= `<p><b>KYREX AI:</b> ${reply}</p>`;
+    messages.scrollTop=messages.scrollHeight;
+  },500+Math.random()*500); // random delay 500-1000ms
+
+  input.value="";
+}
+
+document.getElementById("send").addEventListener("click",chat);
+input.addEventListener("keypress",function(e){
+  if(e.key==="Enter") chat();
+});
+</script>
+
+</body>
+</html>
